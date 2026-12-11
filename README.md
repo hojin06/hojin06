@@ -1,0 +1,109 @@
+# Hi, I'm Hojin 👋
+
+로봇이 스스로 균형을 잡고 움직이게 만드는 일에 관심이 많습니다.
+시뮬레이션에서 로봇을 만들고, 강화학습으로 제어를 가르치고, 실물로 옮길 수 있는 설계까지 고민합니다.
+
+- 🔭 지금 하는 일: **날아다니는 사람형 로봇**의 자세 제어 학습, **걷고 나는 휴머노이드** 설계
+- 🌱 관심 분야: 다양한 형태의 로봇 제어 · 강화학습 · sim-to-real · 자율주행
+- 📫 연락처: [hojinch@korea.ac.kr](mailto:hojinch@korea.ac.kr)
+
+![Isaac Sim](https://img.shields.io/badge/Isaac%20Sim-76B900?style=flat&logo=nvidia&logoColor=white)
+![Isaac Lab](https://img.shields.io/badge/Isaac%20Lab-76B900?style=flat&logo=nvidia&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat&logo=pytorch&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
+![Blender](https://img.shields.io/badge/Blender-F5792A?style=flat&logo=blender&logoColor=white)
+
+---
+
+## 🛸 AEGIS-FLIGHT
+
+**추진체만으로 공중에 떠서 균형을 잡는 사람형 로봇 — 강화학습 자세 제어**
+
+<!-- 영상: upload_videos/1_aegis_hover.mp4 를 GitHub 편집 화면에 끌어다 놓으면
+     https://github.com/user-attachments/assets/... 주소가 생긴다. 아래 줄을 그 주소로 바꾼다. -->
+<!-- VIDEO_1_AEGIS_HOVER : 이 줄을 영상 주소로 바꾸기 -->
+
+<sub>학습된 정책으로 추진체 8개만 써서 떠 있는 모습 (Isaac Lab, 4배속)</sub>
+
+로봇의 모양이나 추진체 배치가 달라도 같은 방식으로 공중 자세를 잡을 수 있을까?
+이 질문에서 시작한 프로젝트입니다. 첫 실험체는 관절 없는 사람 모양 몸체(키 1.75 m, 80 kg)이고, 팔·다리·몸통에 추진체 8개를 달았습니다. 각 추진체의 추력만 조절해서 제자리에 떠 있도록 PPO로 학습시켰습니다.
+
+| | |
+|---|---|
+| 시뮬레이터 | NVIDIA Isaac Sim 6.0 / Isaac Lab 3.0 — 병렬 환경 1,024개 |
+| 학습 | PPO (rsl_rl) · 관찰 20차원 → 추진체 8개 추력 · MLP 64-64 |
+| 상태 | 🟡 Phase 1 진행 중 (저고도 호버 단계 달성) |
+
+**지금까지 결과** (시뮬레이션, 학습 seed 3개)
+
+| 시험 | 결과 |
+|---|---|
+| 60초 연속 호버 | 3 / 3 |
+| 시작 위치·자세·속도를 바꾼 23가지 경우 × seed 3개 | 69 / 69 |
+| 무작위 시작 상태 (위치 / 자세 / 속도 / 셋 동시) | 300 / 300 |
+
+<details>
+<summary>개발 노트</summary>
+
+- **단순한 기체로 먼저 확인했습니다.** 추진체 4개짜리 상자로 학습·평가 흐름을 먼저 만들었습니다. 이 과정에서 정책이 대각선 두 추진체만 세게 쓰는 "배분 쏠림" 현상을 발견했고, 사람형 기체의 추진체 배치를 정할 때 이를 미리 계산해 반영했습니다.
+- **학습 전에 물리를 검증했습니다.** 시뮬레이터 초기화 직후 남아 있던 회전 속도가 측정을 흐리는 문제를 찾아 고쳤고, 힘·토크 적용부터 초기화까지 12단계 점검을 통과한 뒤 학습을 시작했습니다.
+- **통과 기준을 먼저 정했습니다.** 시험마다 기준을 미리 적고, seed 3개가 모두 통과해야 인정했습니다. 실패한 실험도 지우지 않고 기록합니다.
+- **다음 단계:** 목표 높이를 올렸을 때도 안정한지 확인 → 외란 대응 → 추진체 고장 대응
+
+</details>
+
+---
+
+## 🤖 Humanoid
+
+**걷기도 하고 날기도 하는 휴머노이드 — 기체 설계부터 시뮬레이션 검증까지**
+
+다리로 걷다가 필요하면 추진체로 나는 휴머노이드를 설계하고 있습니다. 지금은 실물 제작 전, 설계와 시뮬레이션 단계입니다.
+
+<!-- 영상: upload_videos/2~4 번 파일을 같은 방법으로 올려 아래 세 줄을 주소로 바꾼다. -->
+<!-- VIDEO_2_HUMANOID_FLIGHT : 이 줄을 영상 주소로 바꾸기 -->
+
+<sub>모델2 이륙 → 호버 → 착지 비행 시뮬레이션. 색 막대는 각 추진체의 추력 (Isaac Lab)</sub>
+
+<!-- VIDEO_3_HUMANOID_WALK : 이 줄을 영상 주소로 바꾸기 -->
+
+<sub>강화학습으로 배운 걷기 (16,384개 병렬 환경에서 학습)</sub>
+
+<!-- VIDEO_4_HUMANOID_GRASP : 이 줄을 영상 주소로 바꾸기 -->
+
+<sub>설계한 왼팔로 1 L 생수병(1.05 kg)을 잡아 옮기기 — 관절 힘은 구동기 연속 한계로 제한 (물리 시뮬레이션)</sub>
+
+| 모델 | 크기 | 특징 | 상태 |
+|---|---|---|---|
+| 모델1 | 키 70~85 cm급 · 약 5 kg | 3D 프린팅 몸체, 서보 + 덕트 팬 | ⏸ 보류 |
+| 모델2 | 키 약 175 cm · 약 52 kg (설계 추정) | 추진체 8개(아래팔 2 · 종아리 2 · 가슴 4), 구동기 직접 설계 | 🟢 진행 중 |
+
+**한 일**
+
+- 🌀 **추진체 설계** — 날개 요소 이론으로 110 mm 덕트 팬을 설계하고 SU2로 덕트 주변 공기 흐름을 해석
+- ⚙️ **구동기·뼈대** — 3D 프린팅용 사이클로이드 감속기(39:1), 2D 위상 최적화(SIMP)로 뼈대 판 경량화
+- ✈️ **비행 검증** — 팬 하나가 꺼지는 경우까지 넣어 Isaac Lab에서 비행 시험 반복
+- 🚶 **걷기 학습** — 16,384개 병렬 환경 PPO, 평가 72회 넘어짐 0회 (발목 토크 한계 문제 개선 중)
+- 🦾 **물건 잡기** — 손가락 관절 14개짜리 손으로 생수병·머그컵을 잡아 들어 옮기기 (역기구학 + PD 제어)
+- ✍️ **팔 조작 학습** — 왼팔로 펜을 쥐고 글씨 쓰기, 펜 끝 평균 오차 0.36 mm
+
+---
+
+## 🖥️ 연구 환경
+
+| 부품 | 사양 |
+|---|---|
+| CPU | AMD Ryzen 9 9950X3D2 (16코어 32스레드) |
+| GPU | NVIDIA GeForce RTX 5090 32GB |
+| RAM | DDR5 64GB (6000MHz) |
+| 메인보드 | GIGABYTE X870E AORUS ELITE X3D |
+| 저장장치 | WD_BLACK SN850X 2TB NVMe + Seagate IronWolf 4TB HDD |
+| OS | Windows 11 Pro |
+| 3D 프린터 | Bambu Lab P1S |
+
+| 분야 | 도구 |
+|---|---|
+| 로봇 시뮬레이션 | NVIDIA Isaac Sim 6.0, Isaac Lab 3.0 |
+| 강화학습 | PyTorch (CUDA 12.8), rsl_rl |
+| 설계·해석 | build123d / OpenCASCADE, SU2, gmsh, Blender |
+| 개발 | Python, Git, VS Code, Claude Code, Codex |
