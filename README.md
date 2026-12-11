@@ -19,11 +19,10 @@
 
 **추진체만으로 공중에 떠서 균형을 잡는 사람형 로봇 — 강화학습 자세 제어**
 
-<!-- 영상: upload_videos/1_aegis_hover.mp4 를 GitHub 편집 화면에 끌어다 놓으면
-     https://github.com/user-attachments/assets/... 주소가 생긴다. 아래 줄을 그 주소로 바꾼다. -->
-<!-- VIDEO_1_AEGIS_HOVER : 이 줄을 영상 주소로 바꾸기 -->
-
-<sub>학습된 정책으로 추진체 8개만 써서 떠 있는 모습 (Isaac Lab, 4배속)</sub>
+<p align="center">
+  <img src="media/aegis_hover.gif" width="560" alt="AEGIS-FLIGHT 호버"><br>
+  <sub>학습된 정책으로 추진체 8개만 써서 떠 있는 모습 (Isaac Lab, 4배속)</sub>
+</p>
 
 로봇의 모양이나 추진체 배치가 달라도 같은 방식으로 공중 자세를 잡을 수 있을까?
 이 질문에서 시작한 프로젝트입니다. 첫 실험체는 관절 없는 사람 모양 몸체(키 1.75 m, 80 kg)이고, 팔·다리·몸통에 추진체 8개를 달았습니다. 각 추진체의 추력만 조절해서 제자리에 떠 있도록 PPO로 학습시켰습니다.
@@ -60,18 +59,21 @@
 
 다리로 걷다가 필요하면 추진체로 나는 휴머노이드를 설계하고 있습니다. 지금은 실물 제작 전, 설계와 시뮬레이션 단계입니다.
 
-<!-- 영상: upload_videos/2~4 번 파일을 같은 방법으로 올려 아래 세 줄을 주소로 바꾼다. -->
-<!-- VIDEO_2_HUMANOID_FLIGHT : 이 줄을 영상 주소로 바꾸기 -->
+<p align="center">
+  <img src="media/humanoid_flight.gif" width="480" alt="모델2 비행"><br>
+  <sub>모델2 이륙 → 호버 → 착지 비행 시뮬레이션. 색 막대는 각 추진체의 추력 (Isaac Lab, 3배속)</sub>
+</p>
 
-<sub>모델2 이륙 → 호버 → 착지 비행 시뮬레이션. 색 막대는 각 추진체의 추력 (Isaac Lab)</sub>
-
-<!-- VIDEO_3_HUMANOID_WALK : 이 줄을 영상 주소로 바꾸기 -->
-
-<sub>강화학습으로 배운 걷기 (16,384개 병렬 환경에서 학습)</sub>
-
-<!-- VIDEO_4_HUMANOID_GRASP : 이 줄을 영상 주소로 바꾸기 -->
-
-<sub>설계한 왼팔로 1 L 생수병(1.05 kg)을 잡아 옮기기 — 관절 힘은 구동기 연속 한계로 제한 (물리 시뮬레이션)</sub>
+<table align="center">
+  <tr>
+    <td align="center"><img src="media/humanoid_walk.gif" width="400" alt="모델2 걷기"></td>
+    <td align="center"><img src="media/humanoid_grasp.gif" width="400" alt="왼팔 잡기"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>강화학습으로 배운 걷기<br>(16,384개 병렬 환경에서 학습)</sub></td>
+    <td align="center"><sub>설계한 왼팔로 1 L 생수병(1.05 kg) 옮기기<br>(물리 시뮬레이션, 2배속)</sub></td>
+  </tr>
+</table>
 
 | 모델 | 크기 | 특징 | 상태 |
 |---|---|---|---|
