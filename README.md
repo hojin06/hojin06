@@ -17,6 +17,8 @@
 
 ## 🛸 AEGIS-FLIGHT
 
+<sub>**A**erial **E**nhanced **G**eneralized **I**ntelligent **S**tabilization for **FLIGHT**</sub>
+
 **추진체만으로 공중에 떠서 균형을 잡는 사람형 로봇 — 강화학습 자세 제어**
 
 <p align="center">
