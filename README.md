@@ -109,18 +109,44 @@
 - U-Net(깊이별 분리 합성곱) + PatchGAN, 지도학습으로 먼저 학습한 뒤 GAN으로 다듬는 2단계 학습
 - LOL 평가셋 PSNR 19.72 dB · SSIM 0.823, ONNX FP16 변환 후 모델 크기 0.40 MB (화질 손실 0.003 dB)
 
-<!-- 이미지 자리: LUNA 전처리 전 / 후 -->
+<table align="center">
+  <tr>
+    <td align="center"><img src="media/luna_before.jpg" width="400" alt="LUNA 적용 전: 어두운 밤거리"></td>
+    <td align="center"><img src="media/luna_after.jpg" width="400" alt="LUNA 적용 후"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>전처리 전 — 어두운 밤거리</sub></td>
+    <td align="center"><sub>LUNA 적용 후</sub></td>
+  </tr>
+</table>
 
 ### 🔦 LUNA2 — "보기 좋은 사진"보다 "검출이 잘 되는 사진" · [저장소](https://github.com/hojin06/LUNA2)
 
 LUNA로 밝힌 사진을 객체 검출기(YOLOv8n)에 넣어 보니 오히려 검출 성능이 떨어졌습니다(ExDark mAP@50 0.447 → 0.346).
 원인을 따로 실험해 보니, 사진을 256×256으로 줄였다 다시 키우는 과정만으로도 작은 물체 정보가 사라져 mAP가 약 5포인트 떨어졌습니다.
 
-- 원본 해상도 그대로 처리하는 bilateral grid 구조(HDRNet 방식)로 바꾸고, 고정된 검출기의 손실을 학습에 직접 넣었습니다.
-- DARK FACE 6,000장 mAP@50: 원본 0.113 · LUNA 0.077 → **LUNA2 0.127**. LUNA의 성능 하락을 개선으로 돌려놓았습니다.
+- 원본 해상도 그대로 처리하는 bilateral grid 구조(HDRNet 방식)로 새로 설계했습니다. DARK FACE 6,000장 mAP@50: 원본 0.113 · LUNA 0.077 → **LUNA2 0.127**. LUNA의 성능 하락을 개선으로 돌려놓았습니다.
+- 다음 단계로, 고정된 검출기의 손실을 향상 모델 학습에 직접 넣는 학습 과정도 구현했습니다.
 - 다만 Zero-DCE·SCI 같은 기존 방법보다는 아직 낮습니다. 또 검출기를 어두운 영상으로 다시 학습시키면 전처리하지 않은 원본이 가장 좋았습니다. "전처리는 검출기가 어두운 환경에 맞지 않을 때만 도움이 된다"는 결론까지 그대로 기록했습니다.
 
-<!-- 이미지 자리: LUNA2 전처리 전 / 후 -->
+<table align="center">
+  <tr>
+    <td align="center"><img src="media/luna2_before.jpg" width="400" alt="LUNA2 적용 전: 밤 도로"></td>
+    <td align="center"><img src="media/luna2_after.jpg" width="400" alt="LUNA2 적용 후"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>전처리 전 — 밤 도로</sub></td>
+    <td align="center"><sub>LUNA2 적용 후</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="media/luna2_zoom_luna.jpg" width="400" alt="확대: LUNA 결과"></td>
+    <td align="center"><img src="media/luna2_zoom_luna2.jpg" width="400" alt="확대: LUNA2 결과"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>확대 — LUNA: 256×256으로 줄였다 키워서 뭉개짐</sub></td>
+    <td align="center"><sub>확대 — LUNA2: 원본 해상도 그대로, 표지판 글씨까지 보임</sub></td>
+  </tr>
+</table>
 
 ### 🌊 MARINE — LUNA2를 물속으로 · 저장소 비공개
 
@@ -132,7 +158,30 @@ LUNA2 구조를 그대로 가져와, 탁한 물속 영상의 청록색 색 번�
 - 색이 심하게 틀어진 녹색·노란색 물처럼 학습 데이터에 드문 경우를 다루려고, 물리 모델로 탁한 물 영상을 합성해 함께 학습했습니다.
 - 물속 물체 검출(DUO)에서는 검출 성능이 오르지 않았습니다(mAP@50 0.852 → 0.845). 그래서 MARINE의 쓸모는 사람이 보는 화질 개선 쪽이라고 결론 내렸습니다.
 
-<!-- 이미지 자리: MARINE 전처리 전 / 후 -->
+<table align="center">
+  <tr>
+    <td align="center"><img src="media/marine1_before.jpg" width="400" alt="MARINE 적용 전: 녹색으로 탁한 물"></td>
+    <td align="center"><img src="media/marine1_after.jpg" width="400" alt="MARINE 적용 후"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>전처리 전 — 녹색으로 탁한 물속의 닻과 잠수부</sub></td>
+    <td align="center"><sub>MARINE 적용 후</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="media/marine2_before.jpg" width="400" alt="MARINE 적용 전: 청록색 물속 침몰선"></td>
+    <td align="center"><img src="media/marine2_after.jpg" width="400" alt="MARINE 적용 후"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>전처리 전 — 청록색 물속의 침몰선 갑판</sub></td>
+    <td align="center"><sub>MARINE 적용 후</sub></td>
+  </tr>
+</table>
+
+<sub>위 전/후 이미지는 각 저장소 코드로 모델을 다시 학습시켜 처리한 결과입니다. 입력 사진(Wikimedia Commons):
+밤거리 © <a href="https://commons.wikimedia.org/wiki/File:Vologda,_Vologda_Oblast,_Russia_-_panoramio_(40).jpg">Svetlov Artem</a>, CC BY 3.0 ·
+밤 도로 © <a href="https://commons.wikimedia.org/wiki/File:NHP_Traffic_Stop_on_Mount_Charleston.jpg">Noah Wulf</a>, CC BY-SA 4.0 ·
+물속 © Peter Southwood (<a href="https://commons.wikimedia.org/wiki/File:Anchor_of_Het_Huis_te_Kraaiestein_behind_Justins_Caves_DSC00437.JPG">1</a>, <a href="https://commons.wikimedia.org/wiki/File:Quarterdeck_of_the_wreck_of_MFV_Princess_Elizabeth_P3167266.JPG">2</a>), CC BY-SA 3.0.
+처리한 이미지는 원본 사진과 같은 라이선스를 따릅니다.</sub>
 
 ### 🖐️ 작은 프로젝트
 
