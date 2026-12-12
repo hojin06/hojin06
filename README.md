@@ -4,6 +4,7 @@
 시뮬레이션에서 로봇을 만들고, 강화학습으로 제어를 가르치고, 실물로 옮길 수 있는 설계까지 고민합니다.
 
 - 🔭 지금 하는 일: **날아다니는 사람형 로봇**의 자세 제어 학습, 그 제어를 실물에서 돌려 볼 **걷고 나는 휴머노이드** 설계
+- 🎯 목표: 날 수 있는 모든 로봇이 함께 쓰는 **공용 비행 제어기**
 - 🌱 관심 분야: 다양한 형태의 로봇 제어 · 강화학습 · sim-to-real · 자율주행
 - 📫 연락처: [hojinch@korea.ac.kr](mailto:hojinch@korea.ac.kr)
 
@@ -12,6 +13,26 @@
 ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat&logo=pytorch&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
 ![Blender](https://img.shields.io/badge/Blender-F5792A?style=flat&logo=blender&logoColor=white)
+
+---
+
+## 📖 여기까지 온 길
+
+**시작.** 2024년 무렵, 피지컬 AI 붐 속에서 아틀라스가 덤블링하는 영상을 봤습니다. 크고 작은 휴머노이드를 직접 만드는 사람들의 영상도 보였습니다. LLM 덕분에 로봇 개발의 문턱이 낮아졌다는 생각이 들었고, 나도 할 수 있을 것 같았습니다.
+
+**로봇의 눈.** 수중 로봇(ROV)을 만드는 모임에서 비전을 맡았습니다. 어두운 강바닥을 보려면 먼저 어두운 영상을 밝히는 법을, 그다음 물의 탁함을 걷어내는 법을 익혀야 했습니다. 그렇게 LUNA를 만들고, LUNA2로 보완하고, 그 위에 물속용 MARINE을 만들었습니다. 모임이 해산되면서 이 작업은 여기서 멈췄습니다.
+
+**로봇의 몸.** 로봇이 스스로 관절을 움직여 무게중심을 옮기면서 안정적으로 날 수 있을까? 순수한 궁금증에서 AEGIS-FLIGHT를 시작했습니다. 왜 하필 사람 모양이냐면, 아이언맨이 떠올랐기 때문입니다.
+
+**앞으로.** AEGIS를 완성해서, 날 수 있는 모든 로봇이 함께 쓰는 공용 제어기로 만들고 싶습니다. ROS 2 패키지나 ROS 같은 시스템으로 내놓아 많은 연구자가 쓸 수 있게 하는 것이 목표입니다. 넘어야 할 벽도 있습니다. 로켓 엔진이나 제트 엔진은 명령을 내린 뒤 추력이 나오기까지 지연이 큰 것으로 알고 있어서, 이 지연을 다루는 일은 앞으로 풀 과제입니다.
+
+| 시기 | 한 일 |
+|---|---|
+| 2026.05 | 🌙 LUNA — 어두운 영상 밝히기 |
+| 2026.06 | 🔦 LUNA2 · 📄 LUNA 논문 투고 · 🛸 AEGIS-FLIGHT 시작 |
+| 2026.07 | 🌊 MARINE — 탁한 물속 영상 보정 |
+| 2026.08 | 🛸 AEGIS 시뮬레이션에서 60초 연속 호버 |
+| 2026.11 ~ | 🤖 AEGIS를 실물에서 돌릴 휴머노이드 설계 |
 
 ---
 
@@ -26,8 +47,13 @@
   <sub>학습된 정책으로 추진체 8개만 써서 떠 있는 모습 (Isaac Lab, 4배속)</sub>
 </p>
 
-로봇의 모양이나 추진체 배치가 달라도 같은 방식으로 공중 자세를 잡을 수 있을까?
-이 질문에서 시작한 프로젝트입니다. 첫 실험체는 관절 없는 사람 모양 몸체(키 1.75 m, 80 kg)이고, 팔·다리·몸통에 추진체 8개를 달았습니다. 각 추진체의 추력만 조절해서 제자리에 떠 있도록 PPO로 학습시켰습니다.
+최종 목표는 로봇의 모양이나 추진체 배치가 달라도, 관절까지 함께 쓰면서 공중 자세를 잡는 제어기입니다.
+지금은 그 첫 단계로, 관절을 고정한 사람 모양 몸체(키 1.75 m, 80 kg)가 추진체만으로 균형을 잡는 문제를 풀고 있습니다. 추진체 8개의 추력만 조절해서 제자리에 떠 있도록 PPO로 학습시켰습니다.
+
+<p align="center">
+  <img src="media/aegis_thrusters.png" width="620" alt="AEGIS-0.1 추진체 배치도"><br>
+  <sub>추진체 8개의 위치와 미는 방향. 손·발바닥·등 위쪽·종아리 뒤에 2개씩 (실제 시뮬레이션 치수)</sub>
+</p>
 
 다만 시뮬레이션만으로는 실제로 날 수 있는지까지 검증하기 어렵습니다. 그래서 AEGIS를 실물에서 작동시킬 로봇을 따로 설계하고 있습니다 → [Humanoid](#-humanoid)
 
@@ -51,7 +77,7 @@
 - **단순한 기체로 먼저 확인했습니다.** 추진체 4개짜리 상자로 학습·평가 흐름을 먼저 만들었습니다. 이 과정에서 정책이 대각선 두 추진체만 세게 쓰는 "배분 쏠림" 현상을 발견했고, 사람형 기체의 추진체 배치를 정할 때 이를 미리 계산해 반영했습니다.
 - **학습 전에 물리를 검증했습니다.** 시뮬레이터 초기화 직후 남아 있던 회전 속도가 측정을 흐리는 문제를 찾아 고쳤고, 힘·토크 적용부터 초기화까지 12단계 점검을 통과한 뒤 학습을 시작했습니다.
 - **통과 기준을 먼저 정했습니다.** 시험마다 기준을 미리 적고, seed 3개가 모두 통과해야 인정했습니다. 실패한 실험도 지우지 않고 기록합니다.
-- **다음 단계:** 목표 높이를 올렸을 때도 안정한지 확인 → 외란 대응 → 추진체 고장 대응 → 실물 기체(Humanoid)에 적용
+- **다음 단계:** 목표 높이를 올렸을 때도 안정한지 확인 → 외란 대응 → 추진체 고장 대응 → 여러 기체에 통하는 제어 → 관절까지 함께 쓰는 비행. 실물 검증은 Humanoid에서 합니다.
 
 </details>
 
@@ -97,37 +123,33 @@
 
 ## 🔬 그 밖의 프로젝트 — 어두운 곳·물속에서도 잘 보이게
 
-로봇과 자동차의 카메라는 밤이나 물속처럼 잘 안 보이는 환경에서도 앞을 알아봐야 합니다.
-이 문제를 세 단계로 이어서 다뤘고, 단계마다 앞에서 드러난 한계를 고쳤습니다.
+수중 로봇의 카메라로 어두운 강바닥을 보는 것이 출발점이었습니다. 세 단계로 이어지고, 단계마다 앞에서 드러난 한계를 고쳤습니다.
 
 > **LUNA** 밤 사진 밝히기 → **LUNA2** 검출이 잘 되도록 다시 설계 → **MARINE** 물속 환경으로 옮기기
 
-### 🌙 LUNA — 작은 보드에서 도는 저조도 영상 향상 · [저장소](https://github.com/hojin06/LUNA_Low_Light_Enhancement)
+### 🌊 MARINE — 탁한 물속을 또렷하게 · 저장소 비공개
 
-어두운 사진을 밝게 복원하는 작은 GAN입니다. Jetson Orin Nano 같은 소형 보드에서 돌리는 것을 목표로 파라미터를 약 20만 개로 줄였습니다.
+<sub>**M**odified version of lun**A** **R**econstructed **I**n order to **N**avigate sea **E**nvironment</sub>
 
-- U-Net(깊이별 분리 합성곱) + PatchGAN, 지도학습으로 먼저 학습한 뒤 GAN으로 다듬는 2단계 학습
-- LOL 평가셋 PSNR 19.72 dB · SSIM 0.823, ONNX FP16 변환 후 모델 크기 0.40 MB (화질 손실 0.003 dB)
+<p align="center">
+  <img src="media/marine_dive.gif" width="800" alt="왼쪽 원본, 오른쪽 MARINE 보정"><br>
+  <sub>스쿠버다이빙하며 직접 찍은 영상. 왼쪽이 원본, 오른쪽이 MARINE으로 보정한 화면</sub>
+</p>
 
-<table align="center">
-  <tr>
-    <td align="center"><img src="media/luna_before.jpg" width="400" alt="LUNA 적용 전: 어두운 밤거리"></td>
-    <td align="center"><img src="media/luna_after.jpg" width="400" alt="LUNA 적용 후"></td>
-  </tr>
-  <tr>
-    <td align="center"><sub>전처리 전 — 어두운 밤거리</sub></td>
-    <td align="center"><sub>LUNA 적용 후</sub></td>
-  </tr>
-</table>
+LUNA2 구조를 그대로 가져와, 탁한 물속 영상의 색 번짐과 뿌연 산란을 걷어내도록 다시 학습시켰습니다.
+
+<details>
+<summary>자세히</summary>
+
+- 어두운 영상용 가중치를 그대로 쓰면 무처리보다도 나빴습니다(UIEB PSNR 18.0 → 15.3 dB). 이를 출발점으로 다시 학습해 **21.6 dB**(SSIM 0.795 → 0.888)까지 올렸습니다.
+- 색이 심하게 틀어진 녹색·노란색 물처럼 학습 데이터에 드문 경우를 다루려고, 물리 모델로 탁한 물 영상을 합성해 함께 학습했습니다.
+- 물속 물체 검출(DUO)에서는 검출 성능이 오르지 않았습니다(mAP@50 0.852 → 0.845). 그래서 MARINE의 쓸모는 사람이 보는 화질 개선 쪽이라고 결론 내렸습니다.
+
+</details>
 
 ### 🔦 LUNA2 — "보기 좋은 사진"보다 "검출이 잘 되는 사진" · [저장소](https://github.com/hojin06/LUNA2)
 
-LUNA로 밝힌 사진을 객체 검출기(YOLOv8n)에 넣어 보니 오히려 검출 성능이 떨어졌습니다(ExDark mAP@50 0.447 → 0.346).
-원인을 따로 실험해 보니, 사진을 256×256으로 줄였다 다시 키우는 과정만으로도 작은 물체 정보가 사라져 mAP가 약 5포인트 떨어졌습니다.
-
-- 원본 해상도 그대로 처리하는 bilateral grid 구조(HDRNet 방식)로 새로 설계했습니다. DARK FACE 6,000장 mAP@50: 원본 0.113 · LUNA 0.077 → **LUNA2 0.127**. LUNA의 성능 하락을 개선으로 돌려놓았습니다.
-- 다음 단계로, 고정된 검출기의 손실을 향상 모델 학습에 직접 넣는 학습 과정도 구현했습니다.
-- 다만 Zero-DCE·SCI 같은 기존 방법보다는 아직 낮습니다. 또 검출기를 어두운 영상으로 다시 학습시키면 전처리하지 않은 원본이 가장 좋았습니다. "전처리는 검출기가 어두운 환경에 맞지 않을 때만 도움이 된다"는 결론까지 그대로 기록했습니다.
+LUNA로 밝힌 사진을 객체 검출기에 넣어 보니 오히려 물체를 더 놓쳤습니다. 사진을 256×256으로 줄였다 키우는 과정에서 작은 물체가 뭉개지는 것이 한 원인이었고, 그래서 원본 해상도 그대로 처리하는 구조로 다시 설계했습니다.
 
 <table align="center">
   <tr>
@@ -148,39 +170,49 @@ LUNA로 밝힌 사진을 객체 검출기(YOLOv8n)에 넣어 보니 오히려 �
   </tr>
 </table>
 
-### 🌊 MARINE — LUNA2를 물속으로 · 저장소 비공개
+<details>
+<summary>자세히</summary>
 
-<sub>**M**odified version of lun**A** **R**econstructed **I**n order to **N**avigate sea **E**nvironment</sub>
+- LUNA로 밝힌 사진은 검출기(YOLOv8n) 성능이 ExDark mAP@50 0.447 → 0.346으로 떨어졌습니다. 향상 없이 256×256으로 줄였다 키우기만 해도 약 5포인트가 떨어졌습니다.
+- bilateral grid 구조(HDRNet 방식)로 새로 설계했습니다. DARK FACE 6,000장 mAP@50: 원본 0.113 · LUNA 0.077 → **LUNA2 0.127**
+- 다음 단계로, 고정된 검출기의 손실을 향상 모델 학습에 직접 넣는 학습 과정도 구현했습니다.
+- 다만 Zero-DCE·SCI 같은 기존 방법보다는 아직 낮습니다. 또 검출기를 어두운 영상으로 다시 학습시키면 전처리하지 않은 원본이 가장 좋았습니다. "전처리는 검출기가 어두운 환경에 맞지 않을 때만 도움이 된다"는 결론까지 그대로 기록했습니다.
 
-LUNA2 구조를 그대로 가져와, 탁한 물속 영상의 청록색 색 번짐과 뿌연 산란을 걷어내도록 다시 학습시켰습니다(도메인 전이).
+</details>
 
-- 어두운 영상용 가중치를 그대로 쓰면 무처리보다도 나빴습니다(UIEB PSNR 18.0 → 15.3 dB). 이를 출발점으로 다시 학습해 **21.6 dB**(SSIM 0.795 → 0.888)까지 올렸습니다.
-- 색이 심하게 틀어진 녹색·노란색 물처럼 학습 데이터에 드문 경우를 다루려고, 물리 모델로 탁한 물 영상을 합성해 함께 학습했습니다.
-- 물속 물체 검출(DUO)에서는 검출 성능이 오르지 않았습니다(mAP@50 0.852 → 0.845). 그래서 MARINE의 쓸모는 사람이 보는 화질 개선 쪽이라고 결론 내렸습니다.
+### 🌙 LUNA — 작은 보드에서 도는 저조도 영상 향상 · [저장소](https://github.com/hojin06/LUNA_Low_Light_Enhancement)
+
+어두운 사진을 밝게 복원하는 작은 GAN입니다. Jetson Orin Nano 같은 소형 보드에서 돌리는 것을 목표로 파라미터를 약 20만 개로 줄였습니다.
 
 <table align="center">
   <tr>
-    <td align="center"><img src="media/marine1_before.jpg" width="400" alt="MARINE 적용 전: 녹색으로 탁한 물"></td>
-    <td align="center"><img src="media/marine1_after.jpg" width="400" alt="MARINE 적용 후"></td>
+    <td align="center"><img src="media/luna_before.jpg" width="400" alt="LUNA 적용 전: 어두운 밤거리"></td>
+    <td align="center"><img src="media/luna_after.jpg" width="400" alt="LUNA 적용 후"></td>
   </tr>
   <tr>
-    <td align="center"><sub>전처리 전 — 녹색으로 탁한 물속의 닻과 잠수부</sub></td>
-    <td align="center"><sub>MARINE 적용 후</sub></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="media/marine2_before.jpg" width="400" alt="MARINE 적용 전: 청록색 물속 침몰선"></td>
-    <td align="center"><img src="media/marine2_after.jpg" width="400" alt="MARINE 적용 후"></td>
-  </tr>
-  <tr>
-    <td align="center"><sub>전처리 전 — 청록색 물속의 침몰선 갑판</sub></td>
-    <td align="center"><sub>MARINE 적용 후</sub></td>
+    <td align="center"><sub>전처리 전 — 어두운 밤거리</sub></td>
+    <td align="center"><sub>LUNA 적용 후</sub></td>
   </tr>
 </table>
 
-<sub>위 전/후 이미지는 각 저장소 코드로 모델을 다시 학습시켜 처리한 결과입니다. 입력 사진(Wikimedia Commons):
-밤거리 © <a href="https://commons.wikimedia.org/wiki/File:Vologda,_Vologda_Oblast,_Russia_-_panoramio_(40).jpg">Svetlov Artem</a>, CC BY 3.0 ·
-밤 도로 © <a href="https://commons.wikimedia.org/wiki/File:NHP_Traffic_Stop_on_Mount_Charleston.jpg">Noah Wulf</a>, CC BY-SA 4.0 ·
-물속 © Peter Southwood (<a href="https://commons.wikimedia.org/wiki/File:Anchor_of_Het_Huis_te_Kraaiestein_behind_Justins_Caves_DSC00437.JPG">1</a>, <a href="https://commons.wikimedia.org/wiki/File:Quarterdeck_of_the_wreck_of_MFV_Princess_Elizabeth_P3167266.JPG">2</a>), CC BY-SA 3.0.
+<img align="right" src="media/award_tsum.jpg" width="240" alt="T-SUM 데이터분석/인공지능 경진대회 최우수상">
+
+- 🏆 **최우수상** — 2026학년도 1학기 T-SUM 데이터분석/인공지능 경진대회 Track 2 (고려대학교 교내 대회, 팀 수상)
+- 📄 **논문 투고** — 「LUNA: 임베디드 자율주행 인식을 위한 경량 도메인 정합 저조도 전처리 모듈」을 써서 제어·로봇·시스템학회에 투고했습니다(2026.06). 심사까지 받았지만 게재로 이어지지는 않았습니다.
+
+<br clear="right">
+
+<details>
+<summary>자세히</summary>
+
+- U-Net(깊이별 분리 합성곱) + PatchGAN, 지도학습으로 먼저 학습한 뒤 GAN으로 다듬는 2단계 학습
+- LOL 평가셋 PSNR 19.72 dB · SSIM 0.823, ONNX FP16 변환 후 모델 크기 0.40 MB (화질 손실 0.003 dB)
+
+</details>
+
+<sub>LUNA·LUNA2의 전/후 이미지는 각 저장소 코드로 모델을 다시 학습시켜 처리한 결과입니다. 입력 사진(Wikimedia Commons):
+밤거리 © <a href="https://commons.wikimedia.org/wiki/File:Vologda,_Vologda_Oblast,_Russia_-_panoramio_(40).jpg">Svetlov Artem</a>, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> ·
+밤 도로 © <a href="https://commons.wikimedia.org/wiki/File:NHP_Traffic_Stop_on_Mount_Charleston.jpg">Noah Wulf</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
 처리한 이미지는 원본 사진과 같은 라이선스를 따릅니다.</sub>
 
 ### 🖐️ 작은 프로젝트
