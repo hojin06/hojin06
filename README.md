@@ -74,6 +74,8 @@ ROS 2 패키지든 ROS 같은 시스템이든, 다른 연구자들이 가져다 
 
 ### LUNA · [저장소](https://github.com/hojin06/LUNA_Low_Light_Enhancement)
 
+<sub>**L**ightweight **U**-**N**et **A**dversarial Network</sub>
+
 어두운 사진을 밝게 복원하는 작은 GAN.<br>
 Jetson Orin Nano 같은 소형 보드에서 돌리는 걸 목표로 파라미터를 약 20만 개까지 줄임.
 
@@ -98,18 +100,33 @@ Jetson Orin Nano 같은 소형 보드에서 돌리는 걸 목표로 파라미터
 **논문**
 
 대회 내용을 바탕으로 논문도 써 봄.<br>
-2026년 6월에 제어·로봇·시스템학회에 투고했는데 심사에서 탈락함.
+2026년 6월에 제어·로봇·시스템학회에 투고했는데 심사에서 탈락함.<br>
+왜 필요한지 배경 설명이 부족했던 게 이유였던 걸로 기억함.
 
 <sub>「LUNA: 임베디드 자율주행 인식을 위한 경량 도메인 정합 저조도 전처리 모듈」</sub>
 
 <br clear="right">
+
+논문에서 확인한 건, 사진을 잘 밝히는 것과 검출이 잘 되는 것은 다르다는 점.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="media/luna_detection_dark.png">
+    <img src="media/luna_detection_light.png" width="640" alt="ExDark 7,363장 YOLOv8n mAP@0.5: 원본 0.447, LUNA 실내 위주 학습 0.282, 거리 사진 4,000장 추가 0.311, 거리 사진 30,000장 추가 0.346">
+  </picture>
+</p>
+
+- 실내 위주 사진으로 학습한 LUNA를 거치면 원본보다 검출 성능이 크게 떨어짐
+- 거리 사진을 더해 다시 학습시키니 떨어진 폭이 39% 줄어듦
+- 그래도 원본을 넘지는 못했고, 이게 LUNA2로 이어짐
 
 <details>
 <summary>자세히</summary>
 
 - 구조는 U-Net(깊이별 분리 합성곱) + PatchGAN
 - 지도학습으로 먼저 학습하고 GAN으로 다듬는 2단계로 학습시킴
-- LOL 평가셋에서 PSNR 19.72 dB, SSIM 0.823
+- LOL 평가셋에서 저장소에 적어 둔 모델은 PSNR 19.72 dB, SSIM 0.823
+- 거리 사진까지 더해 학습한 논문 최종 모델은 PSNR 20.95 dB, SSIM 0.837
 - ONNX FP16으로 변환하면 0.40 MB, 화질 손실은 0.003 dB
 
 </details>
