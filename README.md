@@ -34,7 +34,11 @@ LLM 덕분에 개발이 쉬워지고 문턱도 낮아진 것 같았음.<br>
 
 ### AEGIS
 
-순전히 궁금해서 시작함.
+수중로봇 팀에서 카메라 전처리 다음으로 부딪힌 게 자세 제어였음.<br>
+이걸 해결하려고 범용 자세 제어 알고리즘을 만들기 시작함.
+
+그러다 아이디어가 더 커져서, 휴머노이드를 포함한 모든 로봇으로 목표를 넓힘.<br>
+그러면서 순수하게 궁금해진 것.
 
 > 날아다니는 로봇이 스스로 관절을 움직여 무게중심을 옮기면서 안정적으로 날 수 있을까?
 
@@ -60,123 +64,7 @@ ROS 2 패키지든 ROS 같은 시스템이든, 다른 연구자들이 가져다 
 
 ---
 
-## AEGIS-FLIGHT
-
-<sub>**A**erial **E**nhanced **G**eneralized **I**ntelligent **S**tabilization for **FLIGHT**</sub>
-
-추진체만으로 공중에 떠서 균형을 잡는 사람형 로봇.<br>
-자세 제어는 강화학습으로 가르침.
-
-<p align="center">
-  <img src="media/aegis_hover.gif" width="560" alt="AEGIS-FLIGHT 호버"><br>
-  <sub>학습된 정책이 추진체 8개만 써서 떠 있는 모습 (Isaac Lab, 4배속)</sub>
-</p>
-
-최종 목표는 로봇 모양이나 추진체 배치가 달라져도, 관절까지 같이 쓰면서 공중 자세를 잡는 것.
-
-지금은 그 첫 단계임.
-
-- 관절을 고정한 사람 모양 몸체를 씀 (키 1.75 m, 80 kg)
-- 추진체 8개의 추력만 조절해서 제자리에 떠 있도록 PPO로 학습시킴
-
-<p align="center">
-  <img src="media/aegis_thrusters.png" width="620" alt="AEGIS-0.1 추진체 배치도"><br>
-  <sub>추진체 위치와 미는 방향. 손, 발바닥, 등 위쪽, 종아리 뒤에 2개씩 (실제 시뮬레이션 치수)</sub>
-</p>
-
-시뮬레이션만으로는 진짜 날 수 있는지까지 확인하기 어려움.<br>
-그래서 실물로 돌려 볼 로봇을 따로 설계하고 있음. 아래 [Humanoid](#humanoid)가 그것.
-
-| 항목 | 내용 |
-|---|---|
-| 시뮬레이터 | NVIDIA Isaac Sim 6.0 / Isaac Lab 3.0, 병렬 환경 1,024개 |
-| 학습 | PPO (rsl_rl), 관찰 20차원 → 추진체 8개 추력, MLP 64-64 |
-| 상태 | Phase 1 진행 중, 저고도 호버까지 됨 |
-
-지금까지 나온 결과 (시뮬레이션, 학습 seed 3개)
-
-| 시험 | 결과 |
-|---|---|
-| 60초 연속 호버 | 3 / 3 |
-| 시작 위치·자세·속도를 바꾼 23가지 경우 × seed 3개 | 69 / 69 |
-| 무작위 시작 상태 (위치 / 자세 / 속도 / 셋 동시) | 300 / 300 |
-
-<details>
-<summary>개발 노트</summary>
-
-**상자부터 시작함**
-
-- 처음부터 사람형으로 하지 않고, 추진체 4개짜리 상자로 학습·평가 흐름부터 만듦
-- 이때 정책이 대각선 두 추진체만 세게 쓰는 "배분 쏠림"이 나옴
-- 사람형 추진체 배치를 정할 때는 이걸 미리 계산해서 반영함
-
-**학습 전에 물리부터 확인함**
-
-- 시뮬레이터 초기화 직후 회전 속도가 남아 있어서 측정이 흐려지는 문제를 찾아 고침
-- 힘·토크 적용부터 초기화까지 12단계 점검을 통과한 다음에 학습을 시작함
-
-**통과 기준은 시험 전에 적어 둠**
-
-- seed 3개가 모두 통과해야 인정함
-- 실패한 실험도 지우지 않고 남김
-
-**다음에 할 것**
-
-1. 목표 높이를 올려도 안정한지 확인
-2. 외란 대응
-3. 추진체 고장 대응
-4. 여러 기체에 통하는 제어
-5. 관절까지 같이 쓰는 비행
-
-실물 검증은 Humanoid에서 함.
-
-</details>
-
----
-
-## Humanoid
-
-AEGIS를 실제로 띄워 보려고 설계하는 로봇.<br>
-걷다가 필요하면 추진체로 나는 방식.
-
-모델1과 모델2 두 가지를 설계함.<br>
-아직 실물은 없고, 만들기 전에 설계를 다듬으면서 시뮬레이션으로 확인하는 중.
-
-<p align="center">
-  <img src="media/humanoid_flight.gif" width="480" alt="모델2 비행"><br>
-  <sub>모델2가 이륙해서 떠 있다가 착지하는 시뮬레이션. 색 막대는 추진체별 추력 (Isaac Lab, 3배속)</sub>
-</p>
-
-<table align="center">
-  <tr>
-    <td align="center"><img src="media/humanoid_walk.gif" width="400" alt="모델2 걷기"></td>
-    <td align="center"><img src="media/humanoid_grasp.gif" width="400" alt="왼팔 잡기"></td>
-  </tr>
-  <tr>
-    <td align="center"><sub>강화학습으로 배운 걷기<br>(16,384개 병렬 환경에서 학습)</sub></td>
-    <td align="center"><sub>설계한 왼팔로 1 L 생수병(1.05 kg) 옮기기<br>(물리 시뮬레이션, 2배속)</sub></td>
-  </tr>
-</table>
-
-| 모델 | 크기 | 특징 | 상태 |
-|---|---|---|---|
-| 모델1 | 키 70~85 cm급<br>약 5 kg | 3D 프린팅 몸체<br>서보 + 덕트 팬 | 보류 |
-| 모델2 | 키 약 175 cm<br>약 52 kg (설계 추정) | 추진체 8개 (아래팔 2, 종아리 2, 가슴 4)<br>구동기 직접 설계 | 진행 중 |
-
-여기까지 해 본 것들
-
-| 부분 | 한 일 |
-|---|---|
-| 추진체 | 날개 요소 이론으로 110 mm 덕트 팬을 설계함<br>덕트 주변 공기 흐름은 SU2로 해석함 |
-| 구동기·뼈대 | 3D 프린팅용 사이클로이드 감속기(39:1)를 설계함<br>뼈대 판은 2D 위상 최적화(SIMP)로 무게를 줄임 |
-| 비행 | 팬 하나가 꺼지는 경우까지 넣어서 Isaac Lab에서 반복해 시험함 |
-| 걷기 | 16,384개 병렬 환경에서 PPO로 학습함<br>평가 72회 동안 넘어지지 않음<br>발목 토크가 한계에 걸리는 문제는 아직 고치는 중 |
-| 잡기 | 손가락 관절 14개짜리 손으로 생수병과 머그컵을 들어 옮김<br>학습이 아니라 역기구학 + PD 제어로 함 |
-| 글씨 쓰기 | 왼팔로 펜을 쥐고 쓰도록 학습시킴<br>펜 끝 평균 오차 0.36 mm |
-
----
-
-## 그 밖의 프로젝트 — 어두운 곳·물속에서도 잘 보이게
+## 어두운 곳·물속에서도 잘 보이게
 
 수중 로봇 카메라로 어두운 강바닥을 보려던 게 출발점.
 
@@ -184,35 +72,45 @@ AEGIS를 실제로 띄워 보려고 설계하는 로봇.<br>
 - **LUNA2**: 검출이 잘 되도록 다시 설계함
 - **MARINE**: 물속으로 옮김
 
-### MARINE (저장소 비공개)
+### LUNA · [저장소](https://github.com/hojin06/LUNA_Low_Light_Enhancement)
 
-<sub>**M**odified version of lun**A** **R**econstructed **I**n order to **N**avigate sea **E**nvironment</sub>
+어두운 사진을 밝게 복원하는 작은 GAN.<br>
+Jetson Orin Nano 같은 소형 보드에서 돌리는 걸 목표로 파라미터를 약 20만 개까지 줄임.
 
-LUNA2 구조를 그대로 가져와서 물속 영상으로 다시 학습시킴.<br>
-탁한 물의 색 번짐과 뿌연 산란을 걷어내는 게 목적.
+<table align="center">
+  <tr>
+    <td align="center"><img src="media/luna_before.jpg" width="400" alt="LUNA 적용 전: 어두운 밤거리"></td>
+    <td align="center"><img src="media/luna_after.jpg" width="400" alt="LUNA 적용 후"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>원본, 어두운 밤거리</sub></td>
+    <td align="center"><sub>LUNA 적용 후</sub></td>
+  </tr>
+</table>
 
-<p align="center">
-  <img src="media/marine_dive.gif" width="800" alt="왼쪽 원본, 오른쪽 MARINE 보정"><br>
-  <sub>스쿠버다이빙하면서 찍은 영상. 왼쪽이 원본, 오른쪽이 MARINE으로 보정한 화면</sub>
-</p>
+<img align="right" src="media/award_tsum.jpg" width="240" alt="T-SUM 데이터분석/인공지능 경진대회 최우수상">
+
+**T-SUM 대회**
+
+2026년 1학기 교내 데이터분석/인공지능 경진대회(Track 2)에서 최우수상을 받음.<br>
+수중로봇 팀으로 나갔고, 출품한 내용인 이미지 전처리는 본인이 전부 만듦.
+
+**논문**
+
+대회 내용을 바탕으로 논문도 써 봄.<br>
+2026년 6월에 제어·로봇·시스템학회에 투고했는데 심사에서 탈락함.
+
+<sub>「LUNA: 임베디드 자율주행 인식을 위한 경량 도메인 정합 저조도 전처리 모듈」</sub>
+
+<br clear="right">
 
 <details>
 <summary>자세히</summary>
 
-**재학습**
-
-- 어두운 영상용 가중치를 그대로 쓰니 아무 처리도 안 한 것보다 나빴음 (UIEB PSNR 18.0 → 15.3 dB)
-- 거기서부터 다시 학습해서 21.6 dB까지 올림 (SSIM 0.795 → 0.888)
-
-**합성 데이터**
-
-- 녹색이나 노란색으로 심하게 틀어진 물은 학습 데이터에 드묾
-- 그래서 물리 모델로 탁한 물 영상을 합성해 같이 학습시킴
-
-**한계**
-
-- 물속 물체 검출(DUO)에서는 성능이 오르지 않음 (mAP@50 0.852 → 0.845)
-- 사람이 보는 화질을 개선하는 데 쓰는 게 맞다고 결론 내림
+- 구조는 U-Net(깊이별 분리 합성곱) + PatchGAN
+- 지도학습으로 먼저 학습하고 GAN으로 다듬는 2단계로 학습시킴
+- LOL 평가셋에서 PSNR 19.72 dB, SSIM 0.823
+- ONNX FP16으로 변환하면 0.40 MB, 화질 손실은 0.003 dB
 
 </details>
 
@@ -269,53 +167,165 @@ LUNA로 밝힌 사진을 객체 검출기에 넣어 봤더니 오히려 물체�
 
 </details>
 
-### LUNA · [저장소](https://github.com/hojin06/LUNA_Low_Light_Enhancement)
-
-어두운 사진을 밝게 복원하는 작은 GAN.<br>
-Jetson Orin Nano 같은 소형 보드에서 돌리는 걸 목표로 파라미터를 약 20만 개까지 줄임.
-
-<table align="center">
-  <tr>
-    <td align="center"><img src="media/luna_before.jpg" width="400" alt="LUNA 적용 전: 어두운 밤거리"></td>
-    <td align="center"><img src="media/luna_after.jpg" width="400" alt="LUNA 적용 후"></td>
-  </tr>
-  <tr>
-    <td align="center"><sub>원본, 어두운 밤거리</sub></td>
-    <td align="center"><sub>LUNA 적용 후</sub></td>
-  </tr>
-</table>
-
-<img align="right" src="media/award_tsum.jpg" width="240" alt="T-SUM 데이터분석/인공지능 경진대회 최우수상">
-
-**T-SUM 대회**
-
-2026년 1학기 교내 데이터분석/인공지능 경진대회(Track 2)에서 최우수상을 받음.<br>
-수중로봇 팀으로 나갔고, 출품한 내용인 이미지 전처리는 본인이 전부 만듦.
-
-**논문**
-
-대회 내용을 바탕으로 논문도 써 봄.<br>
-2026년 6월에 제어·로봇·시스템학회에 투고했는데 심사에서 탈락함.
-
-<sub>「LUNA: 임베디드 자율주행 인식을 위한 경량 도메인 정합 저조도 전처리 모듈」</sub>
-
-<br clear="right">
-
-<details>
-<summary>자세히</summary>
-
-- 구조는 U-Net(깊이별 분리 합성곱) + PatchGAN
-- 지도학습으로 먼저 학습하고 GAN으로 다듬는 2단계로 학습시킴
-- LOL 평가셋에서 PSNR 19.72 dB, SSIM 0.823
-- ONNX FP16으로 변환하면 0.40 MB, 화질 손실은 0.003 dB
-
-</details>
-
 <sub>LUNA·LUNA2의 전/후 이미지는 각 저장소 코드로 모델을 다시 학습시켜 처리한 결과임.<br>
 입력 사진(Wikimedia Commons):
 밤거리 © <a href="https://commons.wikimedia.org/wiki/File:Vologda,_Vologda_Oblast,_Russia_-_panoramio_(40).jpg">Svetlov Artem</a>, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> ·
 밤 도로 © <a href="https://commons.wikimedia.org/wiki/File:NHP_Traffic_Stop_on_Mount_Charleston.jpg">Noah Wulf</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a><br>
 처리한 이미지는 원본 사진과 같은 라이선스를 따름.</sub>
+
+### MARINE (저장소 비공개)
+
+<sub>**M**odified version of lun**A** **R**econstructed **I**n order to **N**avigate sea **E**nvironment</sub>
+
+LUNA2 구조를 그대로 가져와서 물속 영상으로 다시 학습시킴.<br>
+탁한 물의 색 번짐과 뿌연 산란을 걷어내는 게 목적.
+
+<p align="center">
+  <img src="media/marine_dive.gif" width="800" alt="왼쪽 원본, 오른쪽 MARINE 보정"><br>
+  <sub>스쿠버다이빙하면서 찍은 영상. 왼쪽이 원본, 오른쪽이 MARINE으로 보정한 화면</sub>
+</p>
+
+<details>
+<summary>자세히</summary>
+
+**재학습**
+
+- 어두운 영상용 가중치를 그대로 쓰니 아무 처리도 안 한 것보다 나빴음 (UIEB PSNR 18.0 → 15.3 dB)
+- 거기서부터 다시 학습해서 21.6 dB까지 올림 (SSIM 0.795 → 0.888)
+
+**합성 데이터**
+
+- 녹색이나 노란색으로 심하게 틀어진 물은 학습 데이터에 드묾
+- 그래서 물리 모델로 탁한 물 영상을 합성해 같이 학습시킴
+
+**한계**
+
+- 물속 물체 검출(DUO)에서는 성능이 오르지 않음 (mAP@50 0.852 → 0.845)
+- 사람이 보는 화질을 개선하는 데 쓰는 게 맞다고 결론 내림
+
+</details>
+
+---
+
+## AEGIS-FLIGHT (저장소 비공개)
+
+<sub>**A**erial **E**nhanced **G**eneralized **I**ntelligent **S**tabilization for **FLIGHT**</sub>
+
+추진체만으로 공중에 떠서 균형을 잡는 사람형 로봇.<br>
+자세 제어는 강화학습으로 가르침.
+
+수중로봇 팀에서 겪은 자세 제어 문제가 출발점.
+
+<p align="center">
+  <img src="media/aegis_hover.gif" width="560" alt="AEGIS-FLIGHT 호버"><br>
+  <sub>학습된 정책이 추진체 8개만 써서 떠 있는 모습 (Isaac Lab, 4배속)</sub>
+</p>
+
+최종 목표는 로봇 모양이나 추진체 배치가 달라져도, 관절까지 같이 쓰면서 공중 자세를 잡는 것.
+
+지금은 그 첫 단계임.
+
+- 관절을 고정한 사람 모양 몸체를 씀 (키 1.75 m, 80 kg)
+- 추진체 8개의 추력만 조절해서 제자리에 떠 있도록 PPO로 학습시킴
+
+<p align="center">
+  <img src="media/aegis_thrusters.png" width="620" alt="AEGIS-0.1 추진체 배치도"><br>
+  <sub>추진체 위치와 미는 방향. 손, 발바닥, 등 위쪽, 종아리 뒤에 2개씩 (실제 시뮬레이션 치수)</sub>
+</p>
+
+시뮬레이션만으로는 진짜 날 수 있는지까지 확인하기 어려움.<br>
+그래서 실물로 돌려 볼 로봇을 따로 설계하고 있음. 아래 [Humanoid](#humanoid-코드-비공개)가 그것.
+
+| 항목 | 내용 |
+|---|---|
+| 시뮬레이터 | NVIDIA Isaac Sim 6.0 / Isaac Lab 3.0, 병렬 환경 1,024개 |
+| 학습 | PPO (rsl_rl), 관찰 20차원 → 추진체 8개 추력, MLP 64-64 |
+| 상태 | Phase 1 진행 중, 저고도 호버까지 됨 |
+
+지금까지 나온 결과 (시뮬레이션, 학습 seed 3개)
+
+| 시험 | 결과 |
+|---|---|
+| 60초 연속 호버 | 3 / 3 |
+| 시작 위치·자세·속도를 바꾼 23가지 경우 × seed 3개 | 69 / 69 |
+| 무작위 시작 상태 (위치 / 자세 / 속도 / 셋 동시) | 300 / 300 |
+
+<details>
+<summary>개발 노트</summary>
+
+**상자부터 시작함**
+
+- 처음부터 사람형으로 하지 않고, 추진체 4개짜리 상자로 학습·평가 흐름부터 만듦
+- 이때 정책이 대각선 두 추진체만 세게 쓰는 "배분 쏠림"이 나옴
+- 사람형 추진체 배치를 정할 때는 이걸 미리 계산해서 반영함
+
+**학습 전에 물리부터 확인함**
+
+- 시뮬레이터 초기화 직후 회전 속도가 남아 있어서 측정이 흐려지는 문제를 찾아 고침
+- 힘·토크 적용부터 초기화까지 12단계 점검을 통과한 다음에 학습을 시작함
+
+**통과 기준은 시험 전에 적어 둠**
+
+- seed 3개가 모두 통과해야 인정함
+- 실패한 실험도 지우지 않고 남김
+
+**다음에 할 것**
+
+1. 목표 높이를 올려도 안정한지 확인
+2. 외란 대응
+3. 추진체 고장 대응
+4. 여러 기체에 통하는 제어
+5. 관절까지 같이 쓰는 비행
+
+실물 검증은 Humanoid에서 함.
+
+</details>
+
+---
+
+## Humanoid (코드 비공개)
+
+AEGIS를 실제로 띄워 보려고 설계하는 로봇.<br>
+걷다가 필요하면 추진체로 나는 방식.
+
+모델1과 모델2 두 가지를 설계함.<br>
+아직 실물은 없고, 만들기 전에 설계를 다듬으면서 시뮬레이션으로 확인하는 중.
+
+<p align="center">
+  <img src="media/humanoid_flight.gif" width="480" alt="모델2 비행"><br>
+  <sub>모델2가 이륙해서 떠 있다가 착지하는 시뮬레이션. 색 막대는 추진체별 추력 (Isaac Lab, 3배속)</sub>
+</p>
+
+<table align="center">
+  <tr>
+    <td align="center"><img src="media/humanoid_walk.gif" width="400" alt="모델2 걷기"></td>
+    <td align="center"><img src="media/humanoid_grasp.gif" width="400" alt="왼팔 잡기"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>강화학습으로 배운 걷기<br>(16,384개 병렬 환경에서 학습)</sub></td>
+    <td align="center"><sub>설계한 왼팔로 1 L 생수병(1.05 kg) 옮기기<br>(물리 시뮬레이션, 2배속)</sub></td>
+  </tr>
+</table>
+
+| 모델 | 크기 | 특징 | 상태 |
+|---|---|---|---|
+| 모델1 | 키 70~85 cm급<br>약 5 kg | 3D 프린팅 몸체<br>서보 + 덕트 팬 | 보류 |
+| 모델2 | 키 약 175 cm<br>약 52 kg (설계 추정) | 추진체 8개 (아래팔 2, 종아리 2, 가슴 4)<br>구동기 직접 설계 | 진행 중 |
+
+여기까지 해 본 것들
+
+| 부분 | 한 일 |
+|---|---|
+| 추진체 | 날개 요소 이론으로 110 mm 덕트 팬을 설계함<br>덕트 주변 공기 흐름은 SU2로 해석함 |
+| 구동기·뼈대 | 3D 프린팅용 사이클로이드 감속기(39:1)를 설계함<br>뼈대 판은 2D 위상 최적화(SIMP)로 무게를 줄임 |
+| 비행 | 팬 하나가 꺼지는 경우까지 넣어서 Isaac Lab에서 반복해 시험함 |
+| 걷기 | 16,384개 병렬 환경에서 PPO로 학습함<br>평가 72회 동안 넘어지지 않음<br>발목 토크가 한계에 걸리는 문제는 아직 고치는 중 |
+| 잡기 | 손가락 관절 14개짜리 손으로 생수병과 머그컵을 들어 옮김<br>학습이 아니라 역기구학 + PD 제어로 함 |
+| 글씨 쓰기 | 왼팔로 펜을 쥐고 쓰도록 학습시킴<br>펜 끝 평균 오차 0.36 mm |
+
+---
+
+## 그 밖의 프로젝트
 
 ### Camera-Based HandMouse · [저장소](https://github.com/hojin06/Camera-Based-HandMouse)
 
