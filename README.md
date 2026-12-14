@@ -103,10 +103,14 @@ Jetson Orin Nano 같은 소형 보드에서 돌리는 걸 목표로 파라미터
 2026년 6월에 제어·로봇·시스템학회에 투고했는데 심사에서 탈락함.<br>
 왜 필요한지 배경 설명이 부족했던 게 이유였던 걸로 기억함.
 
-<sub>「LUNA: 임베디드 자율주행 인식을 위한 경량 도메인 정합 저조도 전처리 모듈」</sub><br>
-[원고 전문 PDF (미게재)](https://github.com/hojin06/LUNA_Low_Light_Enhancement/blob/main/paper/LUNA_manuscript_unpublished.pdf)
+<sub>「LUNA: 임베디드 자율주행 인식을 위한 경량 도메인 정합 저조도 전처리 모듈」</sub>
 
 <br clear="right">
+
+<p align="center">
+  <a href="https://github.com/hojin06/LUNA_Low_Light_Enhancement/blob/main/paper/LUNA_manuscript_unpublished.pdf"><img src="media/luna_paper_preview.png" width="700" alt="LUNA 논문 원고 첫 쪽: 제목, 저자, 영문 초록"></a><br>
+  <sub><a href="https://github.com/hojin06/LUNA_Low_Light_Enhancement/blob/main/paper/LUNA_manuscript_unpublished.pdf">원고 전문 PDF (미게재, 8쪽)</a></sub>
+</p>
 
 논문에서 확인한 건, 사진을 잘 밝히는 것과 검출이 잘 되는 것은 다르다는 점.
 
