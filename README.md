@@ -1,6 +1,22 @@
 # Hojin
 
+고려대학교 세종캠퍼스 미래모빌리티학과
+
 로봇을 만들고 시뮬레이션을 돌리면서 남기는 기록.
+
+<p align="center">
+  <a href="#humanoid-코드-비공개"><img src="media/humanoid_flight.gif" width="480" alt="추진체로 나는 휴머노이드 시뮬레이션"></a><br>
+  추진체로 나는 휴머노이드 시뮬레이션<br>(Isaac Lab, 3배속)
+</p>
+
+<p align="center">
+  <a href="#luna">LUNA</a> ·
+  <a href="#luna2">LUNA2</a> ·
+  <a href="#marine-저장소-비공개">MARINE</a> ·
+  <a href="#aegis-flight-저장소-비공개">AEGIS-FLIGHT</a> ·
+  <a href="#humanoid-코드-비공개">Humanoid</a> ·
+  <a href="#camera-based-handmouse">HandMouse</a>
+</p>
 
 요즘 하는 일은 두 가지.
 
@@ -60,7 +76,7 @@ ROS 2 패키지든 ROS 같은 시스템이든, 다른 연구자들이 가져다 
 | 2026.06 | LUNA2, LUNA 논문 투고, AEGIS-FLIGHT 시작 |
 | 2026.07 | MARINE |
 | 2026.08 | AEGIS, 시뮬레이션에서 60초 연속 호버 |
-| 2026.11 ~ | AEGIS를 실물로 돌려 볼 휴머노이드 설계 |
+| 2026.11&nbsp;~ | AEGIS를 실물로 돌려 볼 휴머노이드 설계 |
 
 ---
 
@@ -72,30 +88,32 @@ ROS 2 패키지든 ROS 같은 시스템이든, 다른 연구자들이 가져다 
 - **LUNA2**: 검출이 잘 되도록 다시 설계함
 - **MARINE**: 물속으로 옮김
 
-### LUNA · [저장소](https://github.com/hojin06/LUNA_Low_Light_Enhancement)
+### [LUNA](https://github.com/hojin06/LUNA_Low_Light_Enhancement)
 
-<sub>**L**ightweight **U**-**N**et **A**dversarial Network</sub>
+**L**ightweight **U**-**N**et **A**dversarial Network
 
 어두운 사진을 밝게 복원하는 작은 GAN.<br>
 Jetson Orin Nano 같은 소형 보드에서 돌리는 걸 목표로 파라미터를 약 20만 개까지 줄임.
 
 <table align="center">
   <tr>
-    <td align="center"><img src="media/luna_before.jpg" width="400" alt="LUNA 적용 전: 어두운 밤거리"></td>
-    <td align="center"><img src="media/luna_after.jpg" width="400" alt="LUNA 적용 후"></td>
+    <td align="center" width="50%"><img src="media/luna_before.jpg" width="400" alt="LUNA 적용 전: 어두운 밤거리"></td>
+    <td align="center" width="50%"><img src="media/luna_after.jpg" width="400" alt="LUNA 적용 후"></td>
   </tr>
   <tr>
-    <td align="center"><sub>원본, 어두운 밤거리</sub></td>
-    <td align="center"><sub>LUNA 적용 후</sub></td>
+    <td align="center">원본, 어두운 밤거리</td>
+    <td align="center">LUNA 적용 후</td>
   </tr>
 </table>
-
-<img align="right" src="media/award_tsum.jpg" width="240" alt="T-SUM 데이터분석/인공지능 경진대회 최우수상">
 
 **T-SUM 대회**
 
 2026년 1학기 교내 데이터분석/인공지능 경진대회(Track 2)에서 최우수상을 받음.<br>
 수중로봇 팀으로 나갔고, 출품한 내용인 이미지 전처리는 본인이 전부 만듦.
+
+<p align="center">
+  <img src="media/award_tsum.jpg" width="280" alt="T-SUM 데이터분석/인공지능 경진대회 최우수상">
+</p>
 
 **논문**
 
@@ -103,13 +121,11 @@ Jetson Orin Nano 같은 소형 보드에서 돌리는 걸 목표로 파라미터
 2026년 6월에 제어·로봇·시스템학회에 투고했는데 심사에서 탈락함.<br>
 왜 필요한지 배경 설명이 부족했던 게 이유였던 걸로 기억함.
 
-<sub>「LUNA: 임베디드 자율주행 인식을 위한 경량 도메인 정합 저조도 전처리 모듈」</sub>
-
-<br clear="right">
+「LUNA: 임베디드 자율주행 인식을 위한 경량 도메인 정합 저조도 전처리 모듈」
 
 <p align="center">
   <a href="https://github.com/hojin06/LUNA_Low_Light_Enhancement/blob/main/paper/LUNA_manuscript_unpublished.pdf"><img src="media/luna_paper_preview.png" width="700" alt="LUNA 논문 원고 첫 쪽: 제목, 저자, 영문 초록"></a><br>
-  <sub><a href="https://github.com/hojin06/LUNA_Low_Light_Enhancement/blob/main/paper/LUNA_manuscript_unpublished.pdf">원고 전문 PDF (미게재, 8쪽)</a></sub>
+  <a href="https://github.com/hojin06/LUNA_Low_Light_Enhancement/blob/main/paper/LUNA_manuscript_unpublished.pdf">원고 전문 PDF (미게재, 8쪽)</a>
 </p>
 
 논문에서 확인한 건, 사진을 잘 밝히는 것과 검출이 잘 되는 것은 다르다는 점.
@@ -117,7 +133,7 @@ Jetson Orin Nano 같은 소형 보드에서 돌리는 걸 목표로 파라미터
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="media/luna_detection_dark.png">
-    <img src="media/luna_detection_light.png" width="640" alt="ExDark 7,363장 YOLOv8n mAP@0.5: 원본 0.447, LUNA 실내 위주 학습 0.282, 거리 사진 4,000장 추가 0.311, 거리 사진 30,000장 추가 0.346">
+    <img src="media/luna_detection_light.png" width="460" alt="ExDark 7,363장 YOLOv8n mAP@0.5: 원본 0.447, LUNA 실내 위주 학습 0.282, 거리 사진 4,000장 추가 0.311, 거리 사진 30,000장 추가 0.346">
   </picture>
 </p>
 
@@ -136,7 +152,7 @@ Jetson Orin Nano 같은 소형 보드에서 돌리는 걸 목표로 파라미터
 
 </details>
 
-### LUNA2 · [저장소](https://github.com/hojin06/LUNA2)
+### [LUNA2](https://github.com/hojin06/LUNA2)
 
 LUNA로 밝힌 사진을 객체 검출기에 넣어 봤더니 오히려 물체를 더 놓침.<br>
 사진을 256×256으로 줄였다 키우면서 작은 물체가 뭉개지는 게 원인 중 하나였음.
@@ -145,20 +161,20 @@ LUNA로 밝힌 사진을 객체 검출기에 넣어 봤더니 오히려 물체�
 
 <table align="center">
   <tr>
-    <td align="center"><img src="media/luna2_before.jpg" width="400" alt="LUNA2 적용 전: 밤 도로"></td>
-    <td align="center"><img src="media/luna2_after.jpg" width="400" alt="LUNA2 적용 후"></td>
+    <td align="center" width="50%"><img src="media/luna2_before.jpg" width="400" alt="LUNA2 적용 전: 밤 도로"></td>
+    <td align="center" width="50%"><img src="media/luna2_after.jpg" width="400" alt="LUNA2 적용 후"></td>
   </tr>
   <tr>
-    <td align="center"><sub>원본, 밤 도로</sub></td>
-    <td align="center"><sub>LUNA2 적용 후</sub></td>
+    <td align="center">원본, 밤 도로</td>
+    <td align="center">LUNA2 적용 후</td>
   </tr>
   <tr>
-    <td align="center"><img src="media/luna2_zoom_luna.jpg" width="400" alt="확대: LUNA 결과"></td>
-    <td align="center"><img src="media/luna2_zoom_luna2.jpg" width="400" alt="확대: LUNA2 결과"></td>
+    <td align="center" width="50%"><img src="media/luna2_zoom_luna.jpg" width="400" alt="확대: LUNA 결과"></td>
+    <td align="center" width="50%"><img src="media/luna2_zoom_luna2.jpg" width="400" alt="확대: LUNA2 결과"></td>
   </tr>
   <tr>
-    <td align="center"><sub>LUNA 확대<br>256×256으로 줄였다 키워서 뭉개짐</sub></td>
-    <td align="center"><sub>LUNA2 확대<br>원본 해상도라 표지판 글씨까지 보임</sub></td>
+    <td align="center">LUNA 확대<br>256×256으로 줄였다 키워서 뭉개짐</td>
+    <td align="center">LUNA2 확대<br>원본 해상도라 표지판 글씨까지 보임</td>
   </tr>
 </table>
 
@@ -197,14 +213,14 @@ LUNA로 밝힌 사진을 객체 검출기에 넣어 봤더니 오히려 물체�
 
 ### MARINE (저장소 비공개)
 
-<sub>**M**odified version of lun**A** **R**econstructed **I**n order to **N**avigate sea **E**nvironment</sub>
+**M**odified version of lun**A** **R**econstructed **I**n order to **N**avigate sea **E**nvironment
 
 LUNA2 구조를 그대로 가져와서 물속 영상으로 다시 학습시킴.<br>
 탁한 물의 색 번짐과 뿌연 산란을 걷어내는 게 목적.
 
 <p align="center">
-  <img src="media/marine_dive.gif" width="800" alt="왼쪽 원본, 오른쪽 MARINE 보정"><br>
-  <sub>스쿠버다이빙하면서 찍은 영상. 왼쪽이 원본, 오른쪽이 MARINE으로 보정한 화면</sub>
+  <img src="media/marine_dive.gif" width="640" alt="왼쪽 원본, 오른쪽 MARINE 보정"><br>
+  스쿠버다이빙하면서 찍은 영상. 왼쪽이 원본, 오른쪽이 MARINE으로 보정한 화면
 </p>
 
 <details>
@@ -231,7 +247,7 @@ LUNA2 구조를 그대로 가져와서 물속 영상으로 다시 학습시킴.<
 
 ## AEGIS-FLIGHT (저장소 비공개)
 
-<sub>**A**erial **E**nhanced **G**eneralized **I**ntelligent **S**tabilization for **FLIGHT**</sub>
+**A**erial **E**nhanced **G**eneralized **I**ntelligent **S**tabilization for **FLIGHT**
 
 추진체만으로 공중에 떠서 균형을 잡는 사람형 로봇.<br>
 자세 제어는 강화학습으로 가르침.
@@ -239,8 +255,8 @@ LUNA2 구조를 그대로 가져와서 물속 영상으로 다시 학습시킴.<
 수중로봇 팀에서 겪은 자세 제어 문제가 출발점.
 
 <p align="center">
-  <img src="media/aegis_hover.gif" width="560" alt="AEGIS-FLIGHT 호버"><br>
-  <sub>학습된 정책이 추진체 8개만 써서 떠 있는 모습 (Isaac Lab, 4배속)</sub>
+  <img src="media/aegis_hover.gif" width="480" alt="AEGIS-FLIGHT 호버"><br>
+  학습된 정책이 추진체 8개만 써서 떠 있는 모습<br>(Isaac Lab, 4배속, 발표용으로 확대한 영상)
 </p>
 
 최종 목표는 로봇 모양이나 추진체 배치가 달라져도, 관절까지 같이 쓰면서 공중 자세를 잡는 것.
@@ -251,8 +267,8 @@ LUNA2 구조를 그대로 가져와서 물속 영상으로 다시 학습시킴.<
 - 추진체 8개의 추력만 조절해서 제자리에 떠 있도록 PPO로 학습시킴
 
 <p align="center">
-  <img src="media/aegis_thrusters.png" width="620" alt="AEGIS-0.1 추진체 배치도"><br>
-  <sub>추진체 위치와 미는 방향. 손, 발바닥, 등 위쪽, 종아리 뒤에 2개씩 (실제 시뮬레이션 치수)</sub>
+  <img src="media/aegis_thrusters.png" width="520" alt="AEGIS-0.1 추진체 배치도"><br>
+  추진체 위치와 미는 방향. 손, 발바닥, 등 위쪽, 종아리 뒤에 2개씩 (실제 시뮬레이션 치수)
 </p>
 
 시뮬레이션만으로는 진짜 날 수 있는지까지 확인하기 어려움.<br>
@@ -270,7 +286,7 @@ LUNA2 구조를 그대로 가져와서 물속 영상으로 다시 학습시킴.<
 |---|---|
 | 60초 연속 호버 | 3 / 3 |
 | 시작 위치·자세·속도를 바꾼 23가지 경우 × seed 3개 | 69 / 69 |
-| 무작위 시작 상태 (위치 / 자세 / 속도 / 셋 동시) | 300 / 300 |
+| 무작위 시작 상태 (위치 / 자세 / 속도 / 셋 동시) | 300&nbsp;/&nbsp;300 |
 
 <details>
 <summary>개발 노트</summary>
@@ -315,24 +331,25 @@ AEGIS를 실제로 띄워 보려고 설계하는 로봇.<br>
 
 <p align="center">
   <img src="media/humanoid_flight.gif" width="480" alt="모델2 비행"><br>
-  <sub>모델2가 이륙해서 떠 있다가 착지하는 시뮬레이션. 색 막대는 추진체별 추력 (Isaac Lab, 3배속)</sub>
+  모델2가 이륙해서 떠 있다가 착지하는 시뮬레이션. 색 막대는 추진체별 추력 (Isaac Lab, 3배속)
 </p>
 
-<table align="center">
-  <tr>
-    <td align="center"><img src="media/humanoid_walk.gif" width="400" alt="모델2 걷기"></td>
-    <td align="center"><img src="media/humanoid_grasp.gif" width="400" alt="왼팔 잡기"></td>
-  </tr>
-  <tr>
-    <td align="center"><sub>강화학습으로 배운 걷기<br>(16,384개 병렬 환경에서 학습)</sub></td>
-    <td align="center"><sub>설계한 왼팔로 1 L 생수병(1.05 kg) 옮기기<br>(물리 시뮬레이션, 2배속)</sub></td>
-  </tr>
-</table>
+<p align="center">
+  <img src="media/humanoid_walk.gif" width="480" alt="모델2 걷기"><br>
+  강화학습으로 배운 걷기<br>(16,384개 병렬 환경에서 학습)
+</p>
 
-| 모델 | 크기 | 특징 | 상태 |
-|---|---|---|---|
-| 모델1 | 키 70~85 cm급<br>약 5 kg | 3D 프린팅 몸체<br>서보 + 덕트 팬 | 보류 |
-| 모델2 | 키 약 175 cm<br>약 52 kg (설계 추정) | 추진체 8개 (아래팔 2, 종아리 2, 가슴 4)<br>구동기 직접 설계 | 진행 중 |
+<p align="center">
+  <img src="media/humanoid_grasp.gif" width="480" alt="왼팔 잡기"><br>
+  설계한 왼팔로 1 L 생수병(1.05 kg) 옮기기<br>(물리 시뮬레이션, 2배속)
+</p>
+
+<table>
+  <tr><th nowrap>모델</th><th>모델1</th><th>모델2</th></tr>
+  <tr><td nowrap>크기</td><td>키 70~85 cm급<br>약 5 kg</td><td>키 약 175 cm<br>약 52 kg (설계 추정)</td></tr>
+  <tr><td nowrap>특징</td><td>3D 프린팅 몸체<br>서보 + 덕트 팬</td><td>추진체 8개 (아래팔 2, 종아리 2, 가슴 4)<br>구동기 직접 설계</td></tr>
+  <tr><td nowrap>상태</td><td>보류</td><td>진행 중</td></tr>
+</table>
 
 여기까지 해 본 것들
 
@@ -349,7 +366,7 @@ AEGIS를 실제로 띄워 보려고 설계하는 로봇.<br>
 
 ## 그 밖의 프로젝트
 
-### Camera-Based HandMouse · [저장소](https://github.com/hojin06/Camera-Based-HandMouse)
+### [Camera-Based HandMouse](https://github.com/hojin06/Camera-Based-HandMouse)
 
 웹캠으로 손동작을 인식해서 마우스를 움직이고 클릭, 드래그, 스크롤하는 작은 프로그램.<br>
 MediaPipe를 씀.
